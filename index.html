@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Unit 11: TRAVELLING IN THE FUTURE - 100% COMPLETE</title>
+<style>
+  :root {
+    --primary: #FF9800; /* Future Orange */
+    --secondary: #00BCD4; /* Tech Blue */
+    --bg: #263238; /* Dark Background */
+    --card: #ECEFF1; /* Light Card */
+    --text: #37474F;
+    --correct: #2E7D32;
+    --wrong: #C62828;
+  }
+
+  body { margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 70px; }
+  
+  /* HEADER */
+  header {
+    background: #37474F; padding: 15px 20px; border-bottom: 3px solid var(--primary);
+    position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center;
+    color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  .brand { font-size: 20px; font-weight: 900; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+  .stats { font-size: 14px; font-weight: bold; color: #B0BEC5; }
+  .score-box { background: var(--secondary); padding: 5px 12px; border-radius: 15px; color: white; margin-left: 10px; }
+
+  /* CONTAINER */
+  .container { max-width: 950px; margin: 25px auto; padding: 0 15px; display: grid; grid-template-columns: 260px 1fr; gap: 25px; }
+  @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: #CFD8DC; border-radius: 12px; padding: 15px; height: fit-content;
+    position: sticky; top: 90px; border: 1px solid #B0BEC5;
+    max-height: 80vh; overflow-y: auto;
+  }
+  .nav-btn {
+    display: block; width: 100%; text-align: left; padding: 12px; border: none; background: transparent;
+    color: #455A64; cursor: pointer; border-radius: 8px; font-size: 14px; margin-bottom: 5px; border-bottom: 1px solid #B0BEC5; font-weight: 600;
+  }
+  .nav-btn:hover { background: #B0BEC5; color: #000; }
+  .nav-btn.active { background: var(--secondary); color: #fff; font-weight: 800; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+
+  /* MAIN CONTENT */
+  .slide { 
+    background: var(--card); padding: 30px; border-radius: 15px; border: 1px solid #B0BEC5;
+    min-height: 450px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); animation: fadeIn 0.4s ease-out;
+  }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+
+  h2 { margin: 0 0 15px 0; color: var(--secondary); font-size: 24px; border-bottom: 2px solid #90A4AE; padding-bottom: 10px;}
+  .desc { color: #546E7A; font-style: italic; font-size: 15px; margin-bottom: 25px; }
+
+  /* READING & DIALOGUE SCROLL */
+  .scroll-content {
+    background: #fff; padding: 20px; border-radius: 10px; max-height: 400px; overflow-y: auto;
+    font-size: 16px; line-height: 1.7; border: 1px solid #B0BEC5; margin-bottom: 20px; color: #263238;
+  }
+  .line { padding: 10px; border-radius: 6px; margin-bottom: 8px; cursor: pointer; border-left: 4px solid transparent; }
+  .line:hover { background: #ECEFF1; }
+  .line.active { background: #E0F7FA; border-left-color: var(--secondary); font-weight: 600; }
+  .role { font-weight: 800; color: var(--primary); text-transform: uppercase; font-size: 12px; margin-right: 8px; }
+  .en { display: block; color: #263238; }
+  .vi { display: block; font-size: 14px; color: #78909C; margin-top: 4px; font-style: italic; }
+  .hidden { display: none !important; }
+
+  /* QUIZ STYLES */
+  .q-block { margin-bottom: 35px; border-bottom: 1px dashed #90A4AE; padding-bottom: 25px; }
+  .q-text { font-size: 19px; font-weight: 700; margin-bottom: 12px; color: #263238; }
+  .q-vi { font-size: 15px; color: #546E7A; margin-bottom: 15px; font-style: italic; }
+
+  /* OPTIONS GRID */
+  .opts-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .opt-btn {
+    padding: 14px 20px; background: #fff; border: 2px solid #CFD8DC; border-radius: 12px; color: #37474F;
+    cursor: pointer; transition: 0.2s; font-size: 15px; font-weight: 600;
+    flex: 1 1 45%; 
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .opt-btn:hover { background: #E0F7FA; border-color: var(--secondary); transform: translateY(-2px); }
+  .opt-sub { font-size: 13px; color: #78909C; margin-top: 4px; font-style: italic; font-weight: 400; }
+
+  /* FEEDBACK */
+  .opt-btn.correct { background: #C8E6C9; border-color: var(--correct); color: var(--correct); pointer-events: none; }
+  .opt-btn.wrong { background: #FFCDD2; border-color: var(--wrong); color: var(--wrong); opacity: 0.8; pointer-events: none; }
+  
+  .expl-box {
+    margin-top: 15px; padding: 15px; background: #E3F2FD; border-left: 5px solid var(--secondary);
+    border-radius: 6px; font-size: 14px; color: #0D47A1; display: none; animation: slideDown 0.3s;
+  }
+  .expl-title { font-weight: 800; color: var(--secondary); text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 5px; }
+  @keyframes slideDown { from{opacity:0; transform:translateY(-10px)} to{opacity:1; transform:translateY(0)} }
+
+  /* FOOTER */
+  .footer {
+    position: fixed; bottom: 0; left: 0; width: 100%; background: #37474F;
+    padding: 12px; display: flex; justify-content: center; gap: 15px; border-top: 1px solid #455A64; z-index: 200;
+  }
+  .ctrl-btn {
+    background: #455A64; color: #ECEFF1; border: 1px solid #90A4AE; padding: 10px 25px; border-radius: 25px;
+    cursor: pointer; font-weight: bold; font-size: 13px; transition: 0.2s;
+  }
+  .ctrl-btn:hover { background: #546E7A; }
+  .ctrl-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 0 10px rgba(255, 152, 0, 0.5); }
+  .ctrl-btn.music-on { background: #9C27B0; border-color: #9C27B0; animation: glow 1.5s infinite; color: white; }
+  @keyframes glow { 0%{box-shadow:0 0 5px #9C27B0;} 50%{box-shadow:0 0 15px #9C27B0;} 100%{box-shadow:0 0 5px #9C27B0;} }
+
+  .next-btn {
+    background: var(--secondary); color: white; padding: 12px; width: 100%; border: none;
+    border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 20px; display: none; font-size: 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  .next-btn:hover { background: #0097A7; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .slide { padding: 15px; }
+    .opts-grid { flex-direction: column; }
+    .opt-btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">UNIT 11: FUTURE TRAVEL</div>
+  <div class="stats">
+    Tiến độ: <span id="qCount">0</span>/<span id="totalQ">0</span> 
+    <span class="score-box">Điểm: <span id="score">0</span></span>
+  </div>
+</header>
+
+<div class="container">
+  <aside class="sidebar" id="sidebar">
+    </aside>
+
+  <main id="main">
+    </main>
+</div>
+
+<div class="footer">
+  <button class="ctrl-btn" id="btnMusic" onclick="toggleMusic()">🎵 Nhạc: OFF</button>
+  <button class="ctrl-btn active" id="btnVi" onclick="toggleVi()">🇻🇳 Dịch: ON</button>
+  <button class="ctrl-btn" onclick="if(confirm('Làm lại từ đầu?')) location.reload()">↻ Reset</button>
+</div>
+
+<script>
+/* ==========================================================================
+   DATABASE (COMPLETE UNIT 11)
+   Includes all missing parts: Looking Back Ex 1 & Ex 4
+   ========================================================================== */
+const DATA = [
+  // --- SECTION 1: GETTING STARTED ---
+  {
+    id: "gs_read", title: "1. Getting Started", desc: "Listen & Read: I hope we will have a hyperloop soon!", type: "dialogue",
+    script: [
+      {r:"Minh", e:"Oh, another traffic jam.", v:"Ồ, lại kẹt xe nữa rồi."},
+      {r:"Ann", e:"How will we get to the campsite on time now?", v:"Làm sao chúng ta đến khu cắm trại đúng giờ bây giờ?"},
+      {r:"Minh", e:"I don't know. It's a pity that we don't have a hyperloop now!", v:"Tớ không biết. Tiếc là bây giờ chưa có tàu siêu tốc đường ống (hyperloop)!"},
+      {r:"Ann", e:"What's a hyperloop?", v:"Hyperloop là gì thế?"},
+      {r:"Minh", e:"It's a system of tubes. You can go from one place to another in just minutes.", v:"Đó là hệ thống đường ống. Cậu có thể đi từ nơi này sang nơi khác chỉ trong vài phút."},
+      {r:"Ann", e:"Amazing! Even faster than a flying car!", v:"Tuyệt vời! Còn nhanh hơn cả ô tô bay!"},
+      {r:"Minh", e:"Yes, and there are no traffic jams.", v:"Đúng vậy, và không có tắc đường."},
+      {r:"Ann", e:"Will it pollute the environment?", v:"Nó có gây ô nhiễm môi trường không?"},
+      {r:"Minh", e:"No. There will be no fumes, and it's totally safe.", v:"Không. Sẽ không có khói thải, và nó hoàn toàn an toàn."},
+      {r:"Ann", e:"Like a teleporter?", v:"Giống như máy dịch chuyển tức thời à?"},
+      {r:"Minh", e:"A teleporter is also fast, safe and eco-friendly. But it's a different mode of travel.", v:"Máy dịch chuyển cũng nhanh, an toàn và thân thiện môi trường. Nhưng đó là cách di chuyển khác."},
+      {r:"Ann", e:"So when we travel in hyperloops, we won't have to worry about bad weather, right?", v:"Vậy khi đi hyperloop, ta không phải lo thời tiết xấu đúng không?"},
+      {r:"Minh", e:"Right.", v:"Đúng vậy."},
+      {r:"Ann", e:"Sounds great! I hope we'll have them soon.", v:"Nghe tuyệt quá! Tớ mong chúng ta sẽ sớm có chúng."}
+    ]
+  },
+  {
+    id: "gs_ex2", title: "Getting Started - Ex 2", desc: "What are they talking about?", type: "quiz",
+    qs: [
+      {q:"What are Ann and Minh talking about?", v:"Ann và Minh đang nói về chuyện gì?", o:[{t:"B. Future modes of travel",v:"Phương tiện đi lại tương lai"},{t:"A. Travelling by teleporter",v:""},{t:"C. Being in a traffic jam",v:""}], a:0, e:"Họ bàn về hyperloop, teleporter, flying car... (Các phương thức tương lai)."}
+    ]
+  },
+  {
+    id: "gs_ex3", title: "Getting Started - Ex 3", desc: "True or False", type: "quiz",
+    qs: [
+      {q:"1. Ann and Minh are in a traffic jam now.", v:"Họ đang bị kẹt xe.", o:[{t:"True",v:"Đúng"},{t:"False",v:"Sai"}], a:0, e:"Minh: 'Oh, another traffic jam'."},
+      {q:"2. Ann and Minh are going to school.", v:"Họ đang đi học.", o:[{t:"False",v:"Sai"},{t:"True",v:"Đúng"}], a:0, e:"Sai. Ann: 'get to the campsite' (đi cắm trại)."},
+      {q:"3. Ann knows a lot about hyperloops.", v:"Ann biết nhiều về hyperloop.", o:[{t:"False",v:"Sai"},{t:"True",v:"Đúng"}], a:0, e:"Sai. Ann hỏi 'What's a hyperloop?' -> Cô ấy không biết."},
+      {q:"4. Minh seems to know about different modes of travel.", v:"Minh biết về các phương thức di chuyển.", o:[{t:"True",v:"Đúng"},{t:"False",v:"Sai"}], a:0, e:"Đúng. Minh giải thích về hyperloop và teleporter."},
+      {q:"5. They hope there will be hyperloops soon.", v:"Họ mong sớm có hyperloop.", o:[{t:"True",v:"Đúng"},{t:"False",v:"Sai"}], a:0, e:"Ann: 'I hope we'll have them soon'."}
+    ]
+  },
+  {
+    id: "gs_ex5", title: "Getting Started - Ex 5", desc: "Quiz: Identify the vehicle", type: "quiz",
+    qs: [
+      {q:"1. It has two wheels and you pedal it.", v:"Có 2 bánh và bạn đạp nó.", o:[{t:"Bicycle",v:"Xe đạp"},{t:"Motorbike",v:""},{t:"Bus",v:""}], a:0, e:"Bicycle."},
+      {q:"2. It has four wheels. It runs on petrol or electricity...", v:"Có 4 bánh, chạy xăng/điện...", o:[{t:"Car",v:"Ô tô"},{t:"Train",v:""},{t:"Plane",v:""}], a:0, e:"Car."},
+      {q:"3. It carries many passengers and runs on tracks.", v:"Chở nhiều khách, chạy trên đường ray.", o:[{t:"Train",v:"Tàu hỏa"},{t:"Bus",v:""},{t:"Car",v:""}], a:0, e:"Train."},
+      {q:"4. It sails on the sea. It needs wind to sail.", v:"Đi trên biển, cần gió.", o:[{t:"Sailboat",v:"Thuyền buồm"},{t:"Ship",v:""},{t:"Submarine",v:""}], a:0, e:"Sailboat."},
+      {q:"5. It travels in space. It can carry people to the moon.", v:"Đi trong không gian, lên mặt trăng.", o:[{t:"Spaceship",v:"Tàu vũ trụ"},{t:"Plane",v:""},{t:"Helicopter",v:""}], a:0, e:"Spaceship."}
+    ]
+  },
+
+  // --- A CLOSER LOOK 1 ---
+  {
+    id: "cl1_ex1", title: "2. A Closer Look 1 - Ex 1", desc: "Vocabulary (Word Bank)", type: "quiz",
+    qs: [
+      {q:"1. A boat with solar panels.", v:"Thuyền có tấm pin mặt trời.", o:[{t:"solar-powered ship",v:"tàu chạy pin mặt trời"},{t:"flying car",v:""},{t:"bamboo-copter",v:""}], a:0, e:"Solar-powered ship."},
+      {q:"2. A car flying in the air.", v:"Ô tô bay trên trời.", o:[{t:"flying car",v:"ô tô bay"},{t:"hyperloop",v:""},{t:"skyTran",v:""}], a:0, e:"Flying car."},
+      {q:"3. A simple propeller toy (Doraemon style).", v:"Chong chóng tre.", o:[{t:"bamboo-copter",v:"chong chóng tre"},{t:"teleporter",v:""},{t:"solowheel",v:""}], a:0, e:"Bamboo-copter."},
+      {q:"4. Pods moving in tubes above ground.", v:"Khoang tàu chạy trong ống trên cao.", o:[{t:"skyTran",v:"tàu điện trên không"},{t:"hyperloop",v:""},{t:"fume",v:""}], a:0, e:"SkyTran."},
+      {q:"5. High-speed train in a tube.", v:"Tàu siêu tốc trong ống.", o:[{t:"hyperloop",v:"tàu siêu tốc ống"},{t:"solar-powered ship",v:""},{t:"skyTran",v:""}], a:0, e:"Hyperloop."}
+    ]
+  },
+  {
+    id: "cl1_ex3", title: "A Closer Look 1 - Ex 3", desc: "Complete Sentences (Word Bank)", type: "quiz",
+    qs: [
+      {q:"1. Travelling by ______ is simple. You just put it on and fly away.", v:"Di chuyển bằng ... rất đơn giản. Đội lên và bay.", o:[{t:"bamboo-copter",v:"chong chóng tre"},{t:"car",v:""},{t:"ship",v:""}], a:0, e:"Mô tả chong chóng tre."},
+      {q:"2. People will soon ______ in flying cars instead of driving normal cars.", v:"Mọi người sẽ sớm ... bằng ô tô bay.", o:[{t:"fly",v:"bay"},{t:"drive",v:""},{t:"ride",v:""}], a:0, e:"Fly in flying cars."},
+      {q:"3. It will be fun to ______ a skyTran to work.", v:"Sẽ rất vui khi ... skyTran đi làm.", o:[{t:"ride",v:"lái/đi"},{t:"fly",v:""},{t:"sail",v:""}], a:0, e:"Ride a skyTran."},
+      {q:"4. Travelling by ______ will be faster than by airplane.", v:"Đi bằng ... sẽ nhanh hơn máy bay.", o:[{t:"hyperloop",v:"tàu siêu tốc"},{t:"car",v:""},{t:"bike",v:""}], a:0, e:"Hyperloop rất nhanh."},
+      {q:"5. Solar-powered ships are ______. They will not cause pollution.", v:"Tàu pin mặt trời thì ...", o:[{t:"eco-friendly",v:"thân thiện môi trường"},{t:"polluted",v:""},{t:"noisy",v:""}], a:0, e:"Eco-friendly."}
+    ]
+  },
+
+  // --- A CLOSER LOOK 2 ---
+  {
+    id: "cl2_ex1", title: "3. A Closer Look 2 - Ex 1", desc: "Future Simple: will / won't", type: "quiz",
+    qs: [
+      {q:"1. Petrol-powered cars are not eco-friendly, so they ______ be popular.", v:"Xe chạy xăng không thân thiện môi trường, nên ...", o:[{t:"won't",v:"sẽ không"},{t:"will",v:"sẽ"}], a:0, e:"Không tốt -> Sẽ không phổ biến (won't)."},
+      {q:"2. We ______ travel by teleporter soon because it is faster.", v:"Chúng ta ... đi bằng máy dịch chuyển vì nó nhanh.", o:[{t:"will",v:"sẽ"},{t:"won't",v:""}], a:0, e:"Nhanh hơn -> Sẽ dùng (will)."},
+      {q:"3. Rich people ______ choose to travel to other planets for their holidays.", v:"Người giàu ... chọn du lịch hành tinh khác.", o:[{t:"will",v:"sẽ"},{t:"won't",v:""}], a:0, e:"Dự đoán tương lai -> Will."},
+      {q:"4. People ______ take holidays in crowded places as in the past.", v:"Mọi người ... nghỉ ở nơi đông đúc như xưa.", o:[{t:"won't",v:"sẽ không"},{t:"will",v:""}], a:0, e:"Thay đổi thói quen -> Won't."},
+      {q:"5. Bullet trains ______ soon become a popular means of transport.", v:"Tàu cao tốc ... sớm trở nên phổ biến.", o:[{t:"will",v:"sẽ"},{t:"won't",v:""}], a:0, e:"Tích cực -> Will."}
+    ]
+  },
+  {
+    id: "cl2_ex5", title: "A Closer Look 2 - Ex 5", desc: "Possessive Pronouns", type: "quiz",
+    qs: [
+      {q:"1. My motorbike runs on electricity. How about <u>their motorbikes</u>?", v:"Thay thế phần gạch chân.", o:[{t:"theirs",v:"của họ"},{t:"their",v:""},{t:"them",v:""}], a:0, e:"their motorbikes -> theirs."},
+      {q:"2. Your bicycle is blue and <u>my bicycle</u> is red.", v:"Thay thế phần gạch chân.", o:[{t:"mine",v:"của tôi"},{t:"my",v:""},{t:"me",v:""}], a:0, e:"my bicycle -> mine."},
+      {q:"3. My dream is to travel to the moon. <u>His dream</u> is different.", v:"Thay thế phần gạch chân.", o:[{t:"His",v:"của anh ấy"},{t:"Him",v:""},{t:"He",v:""}], a:0, e:"his dream -> his."},
+      {q:"4. My bus was late. <u>Your bus</u> was on time.", v:"Thay thế phần gạch chân.", o:[{t:"Yours",v:"của bạn"},{t:"Your",v:""},{t:"You",v:""}], a:0, e:"your bus -> yours."},
+      {q:"5. His car is a flying car. <u>Our car</u> is an electric one.", v:"Thay thế phần gạch chân.", o:[{t:"Ours",v:"của chúng tôi"},{t:"Our",v:""},{t:"Us",v:""}], a:0, e:"our car -> ours."}
+    ]
+  },
+
+  // --- COMMUNICATION ---
+  {
+    id: "comm_ex3", title: "4. Communication", desc: "Everyday English (Predictions)", type: "quiz",
+    qs: [
+      {q:"Lan: So what means of transport will students use?", v:"Học sinh sẽ dùng gì?", o:[{t:"I think they will use walkcars",v:"Tớ nghĩ họ dùng walkcar"},{t:"They won't",v:""}], a:0, e:"Đưa ra dự đoán: 'I think they will...'"},
+      {q:"Mark: Walkcar? What will it run on?", v:"Nó chạy bằng gì?", o:[{t:"Electricity",v:"Điện"},{t:"Water",v:""}], a:0, e:"Walkcar (xe đi bộ) thường chạy bằng điện."},
+      {q:"Mark: Won't riders fall off it?", v:"Người lái có bị ngã không?", o:[{t:"No, they won't. It is self-balancing",v:"Không, nó tự cân bằng"},{t:"Yes, they will",v:""}], a:0, e:"Self-balancing = Tự cân bằng."},
+      {q:"Mark: It sounds interesting. How many wheels will it have?", v:"Nó có mấy bánh?", o:[{t:"Four wheels",v:"4 bánh"},{t:"Two wheels",v:""}], a:0, e:"Walkcar thường có 4 bánh nhỏ."}
+    ]
+  },
+
+  // --- SKILLS 1 ---
+  {
+    id: "skills1_read", title: "5. Skills 1 - Reading", desc: "Roadrunner - Electric Car", type: "reading",
+    content: [
+      {e:"Roadrunner is a car company that makes electric cars. The company introduced the first model in 2015 and they named it Speed.", v:"Roadrunner là công ty ô tô điện. Họ ra mắt mẫu đầu tiên năm 2015 tên là Speed."},
+      {e:"Speed soon became a success. Speed is safe, fast, comfortable, and not very expensive. It has four seats.", v:"Speed sớm thành công. Nó an toàn, nhanh, thoải mái và không đắt lắm. Có 4 chỗ."},
+      {e:"The car can travel over 350 kilometres per hour. You only have to charge the battery every 700 kilometres. It even has a gaming screen inside.", v:"Xe chạy hơn 350km/h. Chỉ sạc pin mỗi 700km. Có màn hình chơi game."},
+      {e:"The company will introduce a new model next year called Safety. This model will become the largest and safest electric car you can buy.", v:"Công ty sẽ ra mắt mẫu Safety năm tới. Đây sẽ là xe điện lớn nhất và an toàn nhất."},
+      {e:"It will be able to carry seven passengers. Both models have an autopilot function, so they are driverless.", v:"Nó chở được 7 khách. Cả hai mẫu đều có chế độ lái tự động (driverless)."}
+    ]
+  },
+  {
+    id: "skills1_ex3", title: "Skills 1 - Ex 3", desc: "Complete Fact File", type: "quiz",
+    qs: [
+      {q:"(1) Speed was introduced in ______.", v:"Speed ra mắt năm...", o:[{t:"2015",v:""},{t:"2020",v:""},{t:"2025",v:""}], a:0, e:"Bài đọc: 'first model in 2015'."},
+      {q:"(2) Safety will be the ______.", v:"Safety sẽ là...", o:[{t:"largest",v:"lớn nhất"},{t:"fastest",v:""},{t:"smallest",v:""}], a:0, e:"Bài đọc: 'largest and safest'."},
+      {q:"(3) Safety will be the ______ electric car.", v:"Safety sẽ là xe điện...", o:[{t:"safest",v:"an toàn nhất"},{t:"cheapest",v:""},{t:"slowest",v:""}], a:0, e:"Bài đọc: 'safest'."},
+      {q:"(4) Both models have a gaming screen and an ______.", v:"Cả hai có màn hình game và...", o:[{t:"autopilot function",v:"chức năng tự lái"},{t:"engine",v:""},{t:"driver",v:""}], a:0, e:"Bài đọc: 'have an autopilot function'."},
+      {q:"(5) Both models run on ______.", v:"Cả hai chạy bằng...", o:[{t:"electricity",v:"điện"},{t:"petrol",v:""},{t:"solar",v:""}], a:0, e:"Bài đọc: 'makes electric cars'."}
+    ]
+  },
+
+  // --- SKILLS 2 ---
+  {
+    id: "skills2_listen", title: "6. Skills 2 - Listening", desc: "Mr Ha & Students", type: "dialogue",
+    script: [
+      {r:"Mr Ha", e:"Now let's talk about future modes of travel. What do you think, class?", v:"Nào hãy nói về phương tiện tương lai. Các em nghĩ sao?"},
+      {r:"Student 1", e:"I think we will travel by bullet trains. They will be faster, safer, and riders can avoid traffic jams.", v:"Em nghĩ ta sẽ đi tàu cao tốc. Nó nhanh hơn, an toàn hơn và tránh kẹt xe."},
+      {r:"Student 2", e:"I think SkyTrans will be popular too. They will use less space and run on autopilot.", v:"Em nghĩ SkyTrans cũng sẽ phổ biến. Nó tốn ít chỗ và chạy tự động."},
+      {r:"Student 3", e:"But SkyTrans may be too expensive for students.", v:"Nhưng SkyTrans có thể quá đắt với học sinh."},
+      {r:"Student 4", e:"How about bamboo-copters? They will be cheaper and easier to use.", v:"Thế còn chong chóng tre? Nó rẻ hơn và dễ dùng hơn."},
+      {r:"Student 5", e:"I hope solar-powered ships will be greener and comfortable.", v:"Em hy vọng tàu pin mặt trời sẽ xanh hơn và thoải mái."}
+    ]
+  },
+  {
+    id: "skills2_ex3", title: "Skills 2 - Ex 3", desc: "Complete Sentences (One Word)", type: "quiz",
+    qs: [
+      {q:"1. Bullet trains will be faster, safer, and riders can avoid traffic ______.", v:"Tránh ... giao thông.", o:[{t:"jams",v:"ùn tắc"},{t:"lights",v:""}], a:0, e:"Avoid traffic jams."},
+      {q:"2. SkyTrans will use less space and run on ______.", v:"Chạy bằng chế độ...", o:[{t:"autopilot",v:"tự lái"},{t:"electricity",v:""}], a:0, e:"Run on autopilot."},
+      {q:"3. SkyTrans may be too ______ for students.", v:"Quá ... với học sinh.", o:[{t:"expensive",v:"đắt"},{t:"cheap",v:""}], a:0, e:"Too expensive."},
+      {q:"4. ______ will be cheaper and easier to use.", v:"... sẽ rẻ và dễ dùng.", o:[{t:"Bamboo-copters",v:"Chong chóng tre"},{t:"Cars",v:""}], a:0, e:"Bamboo-copters."},
+      {q:"5. Solar-powered ships will be ______ and comfortable.", v:"Sẽ ... và thoải mái.", o:[{t:"greener",v:"xanh hơn"},{t:"faster",v:""}], a:0, e:"Greener."}
+    ]
+  },
+
+  // --- LOOKING BACK (ADDED EX1 & EX4) ---
+  {
+    id: "lb_ex1", title: "7. Looking Back - Ex 1", desc: "Vocabulary: Match Pictures", type: "quiz",
+    qs: [
+      {q:"Picture 1: A train in a tube.", v:"Tàu trong ống.", o:[{t:"Hyperloop",v:"Tàu đường ống"},{t:"SkyTran",v:""},{t:"Flying car",v:""}], a:0, e:"Hình 1 là Hyperloop."},
+      {q:"Picture 2: A car flying in the city.", v:"Ô tô bay trong thành phố.", o:[{t:"Flying car",v:"Ô tô bay"},{t:"Solowheel",v:""},{t:"Bamboo-copter",v:""}], a:0, e:"Hình 2 là Flying car."},
+      {q:"Picture 3: A single wheel vehicle.", v:"Xe một bánh.", o:[{t:"Solowheel",v:"Xe điện một bánh"},{t:"Teleporter",v:""},{t:"Hoverboard",v:""}], a:0, e:"Hình 3 là Solowheel."}
+    ]
+  },
+  {
+    id: "lb_ex2", title: "Looking Back - Ex 2", desc: "Complete Sentences (Word Bank)", type: "quiz",
+    qs: [
+      {q:"1. A teleporter is ______, so it does not cause pollution.", v:"Máy dịch chuyển thì ..., không gây ô nhiễm.", o:[{t:"eco-friendly",v:"thân thiện môi trường"},{t:"driverless",v:""},{t:"runs on",v:""}], a:0, e:"Không ô nhiễm -> Eco-friendly."},
+      {q:"2. A solowheel ______ electricity, so it is safe for the environment.", v:"Solowheel ______ điện...", o:[{t:"runs on",v:"chạy bằng"},{t:"bullet trains",v:""},{t:"driverless",v:""}], a:0, e:"Runs on electricity (Chạy bằng điện)."},
+      {q:"3. A convenient way to go to school is by ______. Just put it on and fly away.", v:"Cách tiện lợi là dùng... Chỉ cần đội lên và bay.", o:[{t:"bamboo-copter",v:"chong chóng tre"},{t:"driverless",v:""},{t:"runs on",v:""}], a:0, e:"Bay đi -> Bamboo-copter."},
+      {q:"4. You can sleep when you travel by ______ car.", v:"Có thể ngủ khi đi xe...", o:[{t:"driverless",v:"không người lái"},{t:"runs on",v:""},{t:"eco-friendly",v:""}], a:0, e:"Ngủ được vì xe tự lái (Driverless)."},
+      {q:"5. ______ are faster and greener than normal trains.", v:"______ nhanh hơn và xanh hơn tàu thường.", o:[{t:"bullet trains",v:"tàu cao tốc"},{t:"driverless",v:""},{t:"runs on",v:""}], a:0, e:"Nhanh hơn tàu thường -> Bullet trains."}
+    ]
+  },
+  {
+    id: "lb_ex3", title: "Looking Back - Ex 3", desc: "Find Mistake", type: "quiz",
+    qs: [
+      {q:"1. My motorbike is an electric one. Her is not.", v:"Tìm lỗi sai.", o:[{t:"Her -> Hers",v:"Sai đại từ sở hữu"},{t:"is",v:""},{t:"one",v:""}], a:0, e:"Her (tính từ) -> Hers (đại từ sở hữu)."},
+      {q:"2. Her car can carry four passengers. Our can carry seven passengers.", v:"Tìm lỗi sai.", o:[{t:"Our -> Ours",v:"Sai đại từ sở hữu"},{t:"carry",v:""},{t:"passengers",v:""}], a:0, e:"Our -> Ours (Xe của chúng tôi)."},
+      {q:"3. Their car runs on petrol. My runs on solar energy.", v:"Tìm lỗi sai.", o:[{t:"My -> Mine",v:"Sai đại từ sở hữu"},{t:"runs",v:""},{t:"petrol",v:""}], a:0, e:"My -> Mine (Xe của tôi)."},
+      {q:"4. We go to school together. I ride my bike, and he rides its.", v:"Tìm lỗi sai.", o:[{t:"its -> his",v:"Sai đại từ"},{t:"ride",v:""},{t:"together",v:""}], a:0, e:"Xe của anh ấy -> His."},
+      {q:"5. My city has a skyTran system. Does yours city have one?", v:"Tìm lỗi sai.", o:[{t:"yours city -> your city / yours",v:"Thừa từ"},{t:"has",v:""},{t:"system",v:""}], a:0, e:"Dùng 'your city' hoặc 'yours', không dùng 'yours city'."}
+    ]
+  },
+  {
+    id: "lb_ex4", title: "Looking Back - Ex 4", desc: "Complete the text (Future Tense)", type: "quiz",
+    qs: [
+      {q:"1. In the future, we ______ (travel) much further than we do now.", v:"Chúng ta sẽ đi xa hơn.", o:[{t:"will travel",v:""},{t:"travel",v:""},{t:"traveled",v:""}], a:0, e:"Dự đoán tương lai -> will travel."},
+      {q:"2. We ______ (go) to new planets for our holidays.", v:"Chúng ta sẽ đi tới hành tinh mới.", o:[{t:"will go",v:""},{t:"go",v:""},{t:"are going",v:""}], a:0, e:"Dự đoán -> will go."},
+      {q:"3. We ______ (need) new special means of transport.", v:"Chúng ta sẽ cần phương tiện mới.", o:[{t:"will need",v:""},{t:"need",v:""}], a:0, e:"Tương lai -> will need."},
+      {q:"4. These new means of transport ______ (carry) one or two passengers.", v:"Sẽ chở 1-2 khách.", o:[{t:"will carry",v:""},{t:"carry",v:""}], a:0, e:"Tương lai -> will carry."},
+      {q:"5. Our dream ______ (come) true soon.", v:"Giấc mơ sẽ sớm thành hiện thực.", o:[{t:"will come",v:""},{t:"come",v:""}], a:0, e:"Tương lai -> will come."}
+    ]
+  }
+];
+
+/* ==========================================================================
+   ENGINE: MUSIC, TTS, RENDERING
+   ========================================================================== */
+let totalQ = 0;
+let answeredQ = 0;
+let score = 0;
+let isMusicOn = false;
+let isViVisible = true;
+let audioCtx, musicInterval;
+let synth = window.speechSynthesis;
+let voices = [];
+
+DATA.forEach(s => { if(s.qs) totalQ += s.qs.length; });
+
+window.onload = () => {
+  if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = () => { voices = synth.getVoices(); };
+  setTimeout(() => { voices = synth.getVoices(); }, 500);
+  document.getElementById('totalQ').innerText = totalQ;
+  renderSidebar();
+  loadSlide(0);
+};
+
+/* --- RENDER SIDEBAR --- */
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  let html = '';
+  DATA.forEach((sec, i) => {
+    html += `<button class="nav-btn ${i===0?'active':''}" id="nav-${i}" onclick="loadSlide(${i})">
+      ${sec.title}
+    </button>`;
+  });
+  sb.innerHTML = html;
+}
+
+/* --- RENDER SLIDE --- */
+function loadSlide(idx) {
+  stopAudio();
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`nav-${idx}`).classList.add('active');
+
+  const data = DATA[idx];
+  const main = document.getElementById('main');
+  let html = `<div class="slide"><h2>${data.title}</h2><div class="desc">${data.desc}</div>`;
+
+  if (data.type === 'dialogue') {
+    html += `<div style="margin-bottom:10px;"><button class="ctrl-btn active" onclick="playScript(${idx})">▶ Nghe hội thoại</button></div>
+             <div class="scroll-content">`;
+    data.script.forEach((l, i) => {
+      html += `<div class="line" id="line-${i}" onclick="speakLine(${idx}, ${i})"><span class="role">${l.r}:</span> <span class="en">${l.e}</span><span class="vi ${isViVisible?'':'hidden'}">${l.v}</span></div>`;
+    });
+    html += `</div>`;
+  }
+  else if (data.type === 'reading') {
+    html += `<div class="scroll-content">`;
+    data.content.forEach(p => {
+      html += `<p style="margin-bottom:12px"><span class="en" style="font-weight:600">${p.e}</span><span class="vi ${isViVisible?'':'hidden'}">${p.v}</span></p>`;
+    });
+    html += `</div>`;
+  }
+
+  if (data.qs) {
+    data.qs.forEach((q, qIdx) => {
+      let options = q.o.map((opt, i) => ({...opt, idx: i}));
+      // Shuffle options
+      for (let i = options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [options[i], options[j]] = [options[j], options[i]];
+      }
+      
+      html += `<div class="q-block" id="q-${idx}-${qIdx}">
+        <div class="q-text">${q.q}</div>
+        <div class="q-vi ${isViVisible?'':'hidden'}">${q.v}</div>
+        <div class="opts-grid">`;
+      options.forEach((opt) => {
+        html += `<button class="opt-btn" onclick="checkAns(this, ${idx}, ${qIdx}, ${opt.idx}, ${q.a})"><span>${opt.t}</span><span class="opt-sub ${isViVisible?'':'hidden'}">${opt.v}</span></button>`;
+      });
+      html += `</div><div class="expl-box" id="expl-${idx}-${qIdx}"><span class="expl-title">GIẢI THÍCH:</span> ${q.e}</div></div>`;
+    });
+  }
+  
+  if(idx < DATA.length - 1) html += `<button class="next-btn" style="display:block" onclick="loadSlide(${idx+1})">Tiếp theo ➜</button>`;
+  html += `</div>`;
+  main.innerHTML = html;
+}
+
+/* --- LOGIC --- */
+function checkAns(btn, sIdx, qIdx, uAns, cAns) {
+  const parent = btn.parentElement;
+  const btns = parent.getElementsByClassName('opt-btn');
+  for(let b of btns) b.style.pointerEvents = 'none';
+  document.getElementById(`expl-${sIdx}-${qIdx}`).style.display = 'block';
+
+  if (uAns === cAns) {
+    btn.classList.add('correct');
+    score += 10;
+    document.getElementById('score').innerText = score;
+    setTimeout(() => { document.getElementById(`expl-${sIdx}-${qIdx}`).scrollIntoView({behavior:"smooth", block:"center"}); }, 500);
+  } else {
+    btn.classList.add('wrong');
+  }
+  answeredQ++;
+  document.getElementById('qCount').innerText = Math.min(answeredQ, totalQ);
+}
+
+/* --- AUDIO & TTS --- */
+function toggleMusic() {
+  isMusicOn = !isMusicOn;
+  const btn = document.getElementById('btnMusic');
+  btn.innerText = isMusicOn ? "🎵 Nhạc: ON" : "🎵 Nhạc: OFF";
+  btn.classList.toggle('music-on', isMusicOn);
+  if (isMusicOn) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    playBeat();
+  } else { clearInterval(musicInterval); }
+}
+
+function playBeat() {
+  const notes = [196.00, 220.00, 246.94, 261.63]; 
+  let step = 0;
+  function tick() {
+    if (!isMusicOn) return;
+    const now = audioCtx.currentTime;
+    if (step % 2 === 0) {
+      let osc = audioCtx.createOscillator();
+      let g = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = notes[Math.floor(Math.random()*notes.length)];
+      g.gain.setValueAtTime(0, now);
+      g.gain.linearRampToValueAtTime(0.05, now + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.4);
+    }
+    step++;
+  }
+  musicInterval = setInterval(tick, 150);
+}
+
+function playScript(idx) {
+  if(isMusicOn) clearInterval(musicInterval);
+  const script = DATA[idx].script;
+  synth.cancel();
+  let i = 0;
+  function next() {
+    if (i >= script.length) {
+      if(isMusicOn) playBeat();
+      return;
+    }
+    const line = script[i];
+    const u = new SpeechSynthesisUtterance(line.e);
+    const voices = synth.getVoices();
+    const isFemale = ['Ann','Lan','Trang'].includes(line.r);
+    u.voice = voices.find(v => v.name.includes(isFemale ? 'Female' : 'Male')) || voices[0];
+    u.rate = 0.9;
+    document.querySelectorAll('.line').forEach(l => l.classList.remove('active'));
+    document.getElementById(`line-${i}`).classList.add('active');
+    u.onend = () => { i++; next(); };
+    synth.speak(u);
+  }
+  next();
+}
+
+function stopAudio() { synth.cancel(); if(isMusicOn) playBeat(); }
+
+function speakLine(sIdx, lIdx) {
+  synth.cancel();
+  const line = DATA[sIdx].script[lIdx];
+  const u = new SpeechSynthesisUtterance(line.e);
+  const voices = synth.getVoices();
+  const isFemale = ['Ann','Lan','Trang'].includes(line.r);
+  u.voice = voices.find(v => v.name.includes(isFemale ? 'Female' : 'Male')) || voices[0];
+  synth.speak(u);
+  
+  document.querySelectorAll('.line').forEach(l => l.classList.remove('active'));
+  document.getElementById(`line-${lIdx}`).classList.add('active');
+}
+
+function toggleVi() {
+  isViVisible = !isViVisible;
+  document.querySelectorAll('.vi, .q-vi, .opt-sub').forEach(el => el.classList.toggle('hidden', !isViVisible));
+  const btn = document.getElementById('btnVi');
+  btn.classList.toggle('active');
+  btn.innerText = isViVisible ? "🇻🇳 Dịch: ON" : "🇻🇳 Dịch: OFF";
+}
+
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = () => { voices = synth.getVoices(); };
+}
+</script>
+</body>
+</html>
